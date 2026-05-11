@@ -1,288 +1,313 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard • DevSphere</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-        
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | DevSphere Admin</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#0B0F19',
+            card: '#111827',
+          }
         }
-        .heading-font {
-            font-family: 'Poppins', sans-serif;
-        }
-        .glass {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .sidebar-link {
-            transition: all 0.3s ease;
-        }
-        .sidebar-link:hover, .sidebar-link.active {
-            background: rgba(108, 99, 255, 0.15);
-            color: #6C63FF;
-        }
-        .stat-card {
-            transition: transform 0.3s ease;
-        }
-        .stat-card:hover {
-            transform: translateY(-8px);
-        }
-        .table-row:hover {
-            background: rgba(255,255,255,0.05);
-        }
-    </style>
+      }
+    }
+  </script>
 </head>
-<body class="bg-[#0F172A] text-[#E2E8F0]">
+<body class="bg-[#0B0F19] text-white antialiased">
 
-    <!-- SIDEBAR -->
-    <div class="fixed left-0 top-0 h-full w-72 glass border-r border-white/10 z-50 flex flex-col">
-        <div class="p-6 flex items-center gap-3 border-b border-white/10">
-            <div class="w-10 h-10 bg-gradient-to-br from-[#6C63FF] to-[#00D4FF] rounded-2xl flex items-center justify-center text-white font-bold text-3xl">D</div>
-            <h1 class="heading-font text-2xl font-semibold">DevSphere</h1>
-            <span class="ml-auto text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full">Admin</span>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon">
+          <i class="fas fa-code"></i>
         </div>
-
-        <div class="flex-1 py-8 px-4 space-y-1">
-            <a href="#" onclick="showSection('dashboard')" class="sidebar-link active flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-medium" id="nav-dashboard">
-                <i class="fa-solid fa-house w-5"></i> Dashboard
-            </a>
-            <a href="#" onclick="showSection('manage')" class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-medium" id="nav-manage">
-                <i class="fa-solid fa-list w-5"></i> Manage Blogs
-            </a>
-            <a href="#" onclick="showSection('add')" class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-medium" id="nav-add">
-                <i class="fa-solid fa-plus w-5"></i> Add New Blog
-            </a>
-            <a href="#" class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-medium">
-                <i class="fa-solid fa-users w-5"></i> Users
-            </a>
-            <a href="#" class="sidebar-link flex items-center gap-4 px-6 py-4 rounded-2xl text-sm font-medium">
-                <i class="fa-solid fa-gear w-5"></i> Settings
-            </a>
-        </div>
-
-        <div class="p-6 border-t border-white/10">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-cyan-400 rounded-2xl"></div>
-                <div>
-                    <p class="font-medium">Umer Admin</p>
-                    <p class="text-xs text-slate-400">umer@devsphere.blog</p>
-                </div>
-            </div>
-        </div>
+        <span class="brand-text">DevSphere</span>
+      </a>
     </div>
 
-    <!-- MAIN CONTENT -->
-    <div class="ml-72 min-h-screen">
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Main Menu</div>
+        <a href="admin_dashboard.php" class="nav-item active">
+          <i class="fas fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="blog_all.php" class="nav-item">
+          <i class="fas fa-blog"></i>
+          <span>Manage Blogs</span>
+          <span class="nav-badge">142</span>
+        </a>
+        <a href="add-blog.php" class="nav-item">
+          <i class="fas fa-plus-circle"></i>
+          <span>Add Blog</span>
+        </a>
+      </div>
 
-        <!-- TOP BAR -->
-        <header class="glass border-b border-white/10 sticky top-0 z-40">
-            <div class="px-8 py-5 flex items-center justify-between">
-                <h2 class="heading-font text-2xl font-semibold" id="page-title">Dashboard</h2>
-                
-                <div class="flex items-center gap-6">
-                    <div class="relative">
-                        <input type="text" id="search" placeholder="Search blogs..." 
-                               class="bg-white/10 border border-white/20 rounded-2xl px-5 py-3 w-80 outline-none focus:border-[#6C63FF]">
-                    </div>
-                    <button class="relative w-10 h-10 flex items-center justify-center hover:bg-white/10 rounded-2xl">
-                        <i class="fa-solid fa-bell"></i>
-                        <span class="absolute top-2 right-2 w-4 h-4 bg-red-500 rounded-full text-[10px] flex items-center justify-center">3</span>
-                    </button>
-                    <div class="w-9 h-9 bg-gradient-to-br from-[#6C63FF] to-[#00D4FF] rounded-2xl"></div>
-                </div>
-            </div>
-        </header>
+      <div class="nav-section">
+        <div class="nav-label">Content</div>
+        <a href="#" class="nav-item">
+          <i class="fas fa-folder"></i>
+          <span>Categories</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-tags"></i>
+          <span>Tags</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-images"></i>
+          <span>Media Library</span>
+        </a>
+      </div>
 
-        <!-- DASHBOARD SECTION -->
-        <div id="section-dashboard" class="p-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-                <div class="glass rounded-3xl p-8 stat-card">
-                    <p class="text-slate-400 text-sm">Total Blogs</p>
-                    <p class="text-5xl font-bold mt-3">142</p>
-                    <p class="text-emerald-400 text-sm mt-4 flex items-center gap-1">↑ 12 this month</p>
-                </div>
-                <div class="glass rounded-3xl p-8 stat-card">
-                    <p class="text-slate-400 text-sm">Total Readers</p>
-                    <p class="text-5xl font-bold mt-3">10.4k</p>
-                    <p class="text-emerald-400 text-sm mt-4 flex items-center gap-1">↑ 8.2%</p>
-                </div>
-                <div class="glass rounded-3xl p-8 stat-card">
-                    <p class="text-slate-400 text-sm">Total Views</p>
-                    <p class="text-5xl font-bold mt-3">248k</p>
-                    <p class="text-emerald-400 text-sm mt-4 flex items-center gap-1">↑ 23%</p>
-                </div>
-                <div class="glass rounded-3xl p-8 stat-card">
-                    <p class="text-slate-400 text-sm">Comments</p>
-                    <p class="text-5xl font-bold mt-3">1,892</p>
-                    <p class="text-amber-400 text-sm mt-4 flex items-center gap-1">↔ Stable</p>
-                </div>
-            </div>
+      <div class="nav-section">
+        <div class="nav-label">System</div>
+        <a href="#" class="nav-item">
+          <i class="fas fa-users"></i>
+          <span>Users</span>
+        </a>
+        <a href="#" class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+      </div>
+    </nav>
 
-            <h3 class="heading-font text-2xl font-semibold mb-6">Recent Blogs</h3>
-            <div class="glass rounded-3xl overflow-hidden">
-                <table class="w-full">
-                    <thead>
-                        <tr class="border-b border-white/10">
-                            <th class="text-left p-6">Title</th>
-                            <th class="text-left p-6">Category</th>
-                            <th class="text-left p-6">Date</th>
-                            <th class="text-left p-6">Views</th>
-                            <th class="p-6">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="recent-table"></tbody>
-                </table>
-            </div>
+    <div class="sidebar-footer">
+      <div class="user-profile">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Admin User</div>
+          <div class="user-role">Super Admin</div>
         </div>
-
-        <!-- MANAGE BLOGS SECTION -->
-        <div id="section-manage" class="p-8 hidden">
-            <h3 class="heading-font text-2xl font-semibold mb-6">All Blogs</h3>
-            <div class="glass rounded-3xl overflow-hidden">
-                <table class="w-full">
-                    <thead>
-                        <tr class="border-b border-white/10">
-                            <th class="text-left p-6 w-12">ID</th>
-                            <th class="text-left p-6">Blog Title</th>
-                            <th class="text-left p-6">Category</th>
-                            <th class="text-left p-6">Published</th>
-                            <th class="text-center p-6">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="manage-table" class="text-sm"></tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- ADD NEW BLOG SECTION -->
-        <div id="section-add" class="p-8 hidden">
-            <div class="max-w-3xl">
-                <h3 class="heading-font text-2xl font-semibold mb-8">Create New Blog</h3>
-                <div class="glass rounded-3xl p-10">
-                    <form id="addBlogForm" onsubmit="publishBlog(event)">
-                        <div class="grid grid-cols-2 gap-6">
-                            <div class="col-span-2">
-                                <label class="block text-sm mb-2">Blog Title</label>
-                                <input type="text" id="blogTitle" required class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-sm mb-2">Category</label>
-                                <select id="blogCategory" class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 outline-none">
-                                    <option>Web Development</option>
-                                    <option>JavaScript</option>
-                                    <option>Laravel</option>
-                                    <option>UI/UX</option>
-                                    <option>Career</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm mb-2">Featured Image URL</label>
-                                <input type="text" id="blogImage" value="https://picsum.photos/id/1015/1200/700" class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 outline-none">
-                            </div>
-                        </div>
-
-                        <div class="mt-6">
-                            <label class="block text-sm mb-2">Content (Summary)</label>
-                            <textarea id="blogContent" rows="10" class="w-full bg-white/10 border border-white/20 rounded-3xl px-6 py-5 outline-none" placeholder="Write blog content here..."></textarea>
-                        </div>
-
-                        <button type="submit" 
-                                class="mt-8 w-full py-6 bg-gradient-to-r from-[#6C63FF] via-[#00D4FF] to-[#6C63FF] font-semibold rounded-3xl text-lg">
-                            Publish Blog
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
+        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+          <i class="fas fa-sign-out-alt"></i>
+        </a>
+      </div>
     </div>
+  </aside>
 
-    <!-- BACK TO TOP -->
-    <button onclick="window.scrollTo({top:0, behavior:'smooth'})" 
-            class="fixed bottom-8 right-8 w-12 h-12 bg-[#6C63FF] rounded-2xl flex items-center justify-center shadow-xl hover:scale-110 transition-all hidden" id="backToTop">
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search blogs, categories...">
+      </div>
+      
+      <div class="header-actions">
+        <button class="header-btn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="header-btn">
+          <i class="fas fa-envelope"></i>
+        </button>
+        <button class="header-btn">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </header>
 
-    <script>
-        // Tab Switching
-        function showSection(section) {
-            document.querySelectorAll('[id^="section-"]').forEach(sec => sec.classList.add('hidden'));
-            document.getElementById(`section-${section}`).classList.remove('hidden');
-            
-            document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
-            document.getElementById(`nav-${section}`).classList.add('active');
-            
-            document.getElementById('page-title').textContent = 
-                section === 'dashboard' ? 'Dashboard' : 
-                section === 'manage' ? 'Manage Blogs' : 'Add New Blog';
-        }
+    <!-- Content -->
+    <div class="content-wrapper">
+      <div class="page-header animate-fade-in">
+        <h1 class="page-title">Dashboard Overview</h1>
+        <p class="page-subtitle">Welcome back! Here's what's happening with your blog.</p>
+      </div>
 
-        // Fake Data for Tables
-        function loadFakeData() {
-            const recentHTML = `
-                <tr class="table-row border-b border-white/10">
-                    <td class="p-6">CSS 2026</td>
-                    <td class="p-6">Web Dev</td>
-                    <td class="p-6 text-slate-400">Apr 28, 2026</td>
-                    <td class="p-6">24.8k</td>
-                    <td class="p-6 text-center"><button class="text-[#00D4FF] hover:underline">Edit</button></td>
-                </tr>`;
-            
-            const manageHTML = `
-                <tr class="table-row border-b border-white/10">
-                    <td class="p-6 font-mono text-xs">DS-142</td>
-                    <td class="p-6">The New CSS Features You’ll Actually Use in 2026</td>
-                    <td class="p-6"><span class="px-4 py-1 bg-purple-500/20 text-purple-400 rounded-full text-xs">Web Dev</span></td>
-                    <td class="p-6 text-slate-400">Apr 28, 2026</td>
-                    <td class="p-6 text-center space-x-4">
-                        <button class="text-[#00D4FF] hover:underline">Edit</button>
-                        <button onclick="deleteBlog(this)" class="text-red-400 hover:underline">Delete</button>
-                    </td>
-                </tr>`;
-            
-            document.getElementById('recent-table').innerHTML = recentHTML;
-            document.getElementById('manage-table').innerHTML = manageHTML + manageHTML + manageHTML;
-        }
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card animate-fade-in stagger-1">
+          <div class="stat-icon purple">
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <div class="stat-label">Total Blogs</div>
+          <div class="stat-value">142</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>+12 this month</span>
+          </div>
+        </div>
 
-        function publishBlog(e) {
-            e.preventDefault();
-            const title = document.getElementById('blogTitle').value;
-            if (title) {
-                alert(`✅ Blog "${title}" has been published successfully!`);
-                document.getElementById('addBlogForm').reset();
-                showSection('manage');
-            }
-        }
+        <div class="stat-card animate-fade-in stagger-2">
+          <div class="stat-icon blue">
+            <i class="fas fa-eye"></i>
+          </div>
+          <div class="stat-label">Total Views</div>
+          <div class="stat-value">248K</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>+18.5% vs last month</span>
+          </div>
+        </div>
 
-        function deleteBlog(el) {
-            if (confirm("Delete this blog?")) {
-                el.parentElement.parentElement.remove();
-            }
-        }
+        <div class="stat-card animate-fade-in stagger-3">
+          <div class="stat-icon green">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-label">Total Readers</div>
+          <div class="stat-value">10.2K</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>+256 new this week</span>
+          </div>
+        </div>
 
-        // Scroll Progress & Back to Top
-        window.addEventListener('scroll', () => {
-            const btn = document.getElementById('backToTop');
-            if (window.scrollY > 400) {
-                btn.classList.remove('hidden');
-            } else {
-                btn.classList.add('hidden');
-            }
-        });
+        <div class="stat-card animate-fade-in stagger-4">
+          <div class="stat-icon orange">
+            <i class="fas fa-comments"></i>
+          </div>
+          <div class="stat-label">Comments</div>
+          <div class="stat-value">1,892</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>+89 pending approval</span>
+          </div>
+        </div>
+      </div>
 
-        // Initialize
-        window.onload = () => {
-            loadFakeData();
-            showSection('dashboard');
-            console.log('%cAdmin Dashboard Loaded Successfully ✨', 'color:#6C63FF; font-size:14px');
-        };
-    </script>
+      <!-- Recent Blogs Table -->
+      <div class="table-container animate-fade-in">
+        <div class="table-header">
+          <h3 class="table-title">Recent Blogs</h3>
+          <a href="all_blog.php" class="btn btn-secondary">
+            View All <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Blog</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Views</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="blog-title-cell">
+                  <div class="blog-thumb">
+                    <i class="fab fa-css3-alt"></i>
+                  </div>
+                  <div class="blog-info">
+                    <span class="blog-name">CSS 2026 Features You Need to Know</span>
+                    <span class="blog-excerpt">Modern CSS capabilities and new properties...</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="category-badge css">CSS</span></td>
+              <td>
+                <span class="status-badge published">
+                  <span class="status-dot published"></span>
+                  Published
+                </span>
+              </td>
+              <td>May 5, 2026</td>
+              <td>12.4K</td>
+              <td>
+                <div class="action-btns">
+                  <button class="btn-icon view" title="View">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-icon edit" title="Edit">
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button class="btn-icon delete" title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="blog-title-cell">
+                  <div class="blog-thumb">
+                    <i class="fab fa-laravel"></i>
+                  </div>
+                  <div class="blog-info">
+                    <span class="blog-name">Laravel 12 New Features</span>
+                    <span class="blog-excerpt">Exploring the latest Laravel updates...</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="category-badge laravel">Laravel</span></td>
+              <td>
+                <span class="status-badge published">
+                  <span class="status-dot published"></span>
+                  Published
+                </span>
+              </td>
+              <td>May 3, 2026</td>
+              <td>8.7K</td>
+              <td>
+                <div class="action-btns">
+                  <button class="btn-icon view" title="View">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-icon edit" title="Edit">
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button class="btn-icon delete" title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="blog-title-cell">
+                  <div class="blog-thumb">
+                    <i class="fab fa-js"></i>
+                  </div>
+                  <div class="blog-info">
+                    <span class="blog-name">Advanced JavaScript Patterns</span>
+                    <span class="blog-excerpt">Design patterns for modern JS apps...</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="category-badge javascript">JavaScript</span></td>
+              <td>
+                <span class="status-badge draft">
+                  <span class="status-dot draft"></span>
+                  Draft
+                </span>
+              </td>
+              <td>Apr 28, 2026</td>
+              <td>-</td>
+              <td>
+                <div class="action-btns">
+                  <button class="btn-icon view" title="View">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn-icon edit" title="Edit">
+                    <i class="fas fa-pen"></i>
+                  </button>
+                  <button class="btn-icon delete" title="Delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

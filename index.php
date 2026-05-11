@@ -362,8 +362,6 @@
             </div>
         </div>
     </section>
-
-    <!-- ABOUT PREVIEW -->
     <section class="max-w-4xl mx-auto px-6 py-20 text-center">
         <div class="glass rounded-3xl p-16">
             <h2 class="heading-font text-4xl font-semibold mb-6">We are passionate developers sharing real-world knowledge</h2>
@@ -376,8 +374,6 @@
             </button>
         </div>
     </section>
-
-    <!-- NEWSLETTER -->
     <section id="newsletter" class="max-w-7xl mx-auto px-6 py-20">
         <div class="glass rounded-3xl p-16 text-center">
             <div class="max-w-md mx-auto">
